@@ -1,0 +1,13 @@
+name = "danyawaddy-shop"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "danyawaddy-shop"
+database_id = "REPLACE_WITH_DATABASE_ID"

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11100f"><meta name="description" content="DANYAWADDY SHOP — ဖက်ရှင်၊ အလှကုန်နှင့် အိမ်သုံးပစ္စည်းများ။">
+<title>DANYAWADDY SHOP</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">D</span><div><strong>DANYAWADDY</strong><small>SHOP · MYANMAR</small></div></div>
+  <button class="icon-btn" id="ordersBtn" aria-label="အော်ဒါများ">▤</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">YOUR EVERYDAY SHOPPING</span><h1>စိတ်ကြိုက်ရွေးချယ်၊<br><em>ယုံကြည်စွာ ဝယ်ယူပါ။</em></h1><p>ဖက်ရှင်၊ အလှအပနှင့် လူနေမှုဘဝအတွက် လိုအပ်သမျှ တစ်နေရာတည်းမှာ။</p><a href="#products" class="gold-btn">ယခုပဲ ဈေးဝယ်မယ် <span>→</span></a></div>
+    <div class="hero-orb"><span>D</span><small>SHOP SMART<br>LIVE BETTER</small></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div><span class="eyebrow">EXPLORE COLLECTIONS</span><h2>ပစ္စည်းအမျိုးအစား</h2></div></div>
+    <div class="categories" id="categories">
+      <button class="category active" data-category="အားလုံး"><span>✦</span>အားလုံး</button>
+      <button class="category" data-category="ဖက်ရှင်"><span>♢</span>ဖက်ရှင်</button>
+      <button class="category" data-category="ဖိနပ်"><span>⌁</span>ဖိနပ်</button>
+      <button class="category" data-category="အလှကုန်"><span>✧</span>အလှကုန်</button>
+      <button class="category" data-category="အိမ်သုံး"><span>⌂</span>အိမ်သုံး</button>
+    </div>
+  </section>
+  <section class="section" id="products">
+    <div class="section-head product-head"><div><span class="eyebrow">CURATED FOR YOU</span><h2>ပစ္စည်းများ</h2></div><span class="count" id="productCount">0 ITEMS</span></div>
+    <div class="search-wrap"><span>⌕</span><input id="search" placeholder="ပစ္စည်းအမည်ဖြင့် ရှာဖွေပါ..." /></div>
+    <div id="productGrid" class="product-grid"><div class="loading">ပစ္စည်းများ ရယူနေသည်...</div></div>
+  </section>
+  <section class="section admin-section hidden" id="adminPanel">
+    <div class="section-head"><div><span class="eyebrow">STORE MANAGEMENT</span><h2>ဆိုင်စီမံခန့်ခွဲမှု</h2></div></div>
+    <form id="productForm" class="admin-form">
+      <input name="name" placeholder="ပစ္စည်းအမည်" required>
+      <select name="category"><option>ဖက်ရှင်</option><option>ဖိနပ်</option><option>အလှကုန်</option><option>အိမ်သုံး</option><option>အခြား</option></select>
+      <div class="two"><input name="price" type="number" min="0" placeholder="ဈေးနှုန်း (ကျပ်)" required><input name="stock" type="number" min="0" placeholder="လက်ကျန်" required></div>
+      <input name="image_url" type="url" placeholder="ပစ္စည်းပုံ URL (https://...)">
+      <textarea name="description" placeholder="ပစ္စည်းအကြောင်း"></textarea>
+      <button class="gold-btn full" type="submit">＋ ပစ္စည်းအသစ် ထည့်ရန်</button>
+    </form>
+    <h3>အော်ဒါများ</h3><div id="adminOrders" class="orders-list"></div>
+  </section>
+</main>
+<nav class="bottom-nav"><a href="#" class="nav-active"><span>⌂</span>ပင်မ</a><a href="#products"><span>◇</span>ပစ္စည်း</a><button id="cartBtn"><span>🛒<b id="cartCount">0</b></span>ဈေးခြင်း</button><button id="adminBtn" class="hidden"><span>⚙</span>Admin</button></nav>
+<div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+<aside class="drawer" id="cartDrawer"><div class="drawer-head"><h2>သင့်ဈေးခြင်း</h2><button class="close" id="closeCart">×</button></div><div id="cartItems"></div><div class="drawer-total"><span>စုစုပေါင်း</span><strong id="cartTotal">0 ကျပ်</strong></div><button class="gold-btn full" id="checkoutBtn">အော်ဒါတင်ရန်</button></aside>
+<div class="modal-backdrop hidden" id="checkoutModal"><form class="modal" id="checkoutForm"><div class="drawer-head"><h2>အော်ဒါတင်ရန်</h2><button type="button" class="close" id="closeCheckout">×</button></div><input name="name" placeholder="အမည်" required><input name="phone" placeholder="ဖုန်းနံပါတ်" required><textarea name="address" placeholder="ပို့ဆောင်ရမည့် လိပ်စာ" required></textarea><textarea name="note" placeholder="မှတ်ချက် (မရှိလည်းရပါတယ်)"></textarea><p class="muted">ငွေပေးချေမှု — ပစ္စည်းရောက်မှ ငွေချေ (Cash on Delivery)</p><button class="gold-btn full" type="submit">အော်ဒါ အတည်ပြုမယ်</button></form></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
